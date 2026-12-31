@@ -1,0 +1,20 @@
+[Unit]
+Description=Verna SSH Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/sshbot
+ExecStart=/opt/sshbot/venv/bin/python /opt/sshbot/bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# Keep it from starving other bots on a small VPS.
+MemoryMax=200M
+# Harden: run as a dedicated user instead of root.
+# User=sshbot
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

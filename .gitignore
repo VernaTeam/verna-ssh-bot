@@ -1,0 +1,13 @@
+.env
+servers.json
+audit.log*
+__pycache__/
+venv/
+*.pyc
+sshbot.db*
+secret.key
+
+# kept on disk only
+HANDOFF.md
+*.log
+/profile.png
